@@ -1,0 +1,46 @@
+{
+  "_comment": "Copy this to bindings.json and edit. Every field is optional — anything omitted falls back to the default shown here. Button values are gilrs's names (run with --debug to see what your pad reports).",
+
+  "typing_deadzone": 0.25,
+  "mouse_deadzone": 0.15,
+
+  "invert_left_stick_y": true,
+  "invert_right_stick_y": true,
+
+  "mouse_sensitivity": 900.0,
+  "scroll_sensitivity": 6.0,
+  "tick_rate_hz": 125,
+
+  "buttons": {
+    "symbol_layer": "LeftTrigger2",
+    "uppercase_layer": "RightTrigger2",
+    "meta": "DPadUp",
+    "alt": "DPadDown",
+    "ctrl": "DPadLeft",
+    "mouse_mode_toggle": "LeftThumb",
+
+    "mouse_left_click": "LeftTrigger2",
+    "mouse_right_click": "RightTrigger2",
+    "mouse_copy": "Start",
+    "mouse_paste": "Select"
+  },
+
+  "face_button_map": {
+    "south": "A",
+    "east": "B",
+    "west": "X",
+    "north": "Y"
+  },
+
+  "right_stick_button_map": {
+    "up": "Y",
+    "right": "B",
+    "down": "A",
+    "left": "X"
+  },
+
+  "direct_actions": {
+    "RightTrigger": "Space",
+    "LeftTrigger": "Backspace"
+  }
+}

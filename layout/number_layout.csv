@@ -1,0 +1,11 @@
+digit,direction,button
+0,NE,Y
+1,NE,B
+2,NE,A
+3,NE,X
+4,N,Y
+5,N,B
+6,N,A
+7,N,X
+8,E,Y
+9,E,B

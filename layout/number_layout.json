@@ -1,0 +1,48 @@
+{
+  "NE": [
+    {
+      "button": "Y",
+      "digit": 0
+    },
+    {
+      "button": "B",
+      "digit": 1
+    },
+    {
+      "button": "A",
+      "digit": 2
+    },
+    {
+      "button": "X",
+      "digit": 3
+    }
+  ],
+  "N": [
+    {
+      "button": "Y",
+      "digit": 4
+    },
+    {
+      "button": "B",
+      "digit": 5
+    },
+    {
+      "button": "A",
+      "digit": 6
+    },
+    {
+      "button": "X",
+      "digit": 7
+    }
+  ],
+  "E": [
+    {
+      "button": "Y",
+      "digit": 8
+    },
+    {
+      "button": "B",
+      "digit": 9
+    }
+  ]
+}

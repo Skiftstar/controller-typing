@@ -1,0 +1,349 @@
+<title>Controller Typing Cheatsheet</title>
+<style>
+:root {
+  --bg: #10131a;
+  --surface: #181c27;
+  --surface-2: #1f2431;
+  --border: #2a2f3d;
+  --fg: #e8ecf4;
+  --muted: #8891a6;
+  --faint: #4a5165;
+
+  --accent-base: #4fc3d9;
+  --accent-symbol: #d99a3b;
+  --accent-uppercase: #a878e0;
+  --accent-numbers: #4fd18a;
+}
+
+:root[data-theme="light"] {
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --surface-2: #eceff5;
+  --border: #d7dce6;
+  --fg: #1a1e29;
+  --muted: #5b6478;
+  --faint: #aab2c4;
+
+  --accent-base: #0f8fa3;
+  --accent-symbol: #a6721f;
+  --accent-uppercase: #7c4fc9;
+  --accent-numbers: #1f9c5a;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --surface-2: #eceff5;
+    --border: #d7dce6;
+    --fg: #1a1e29;
+    --muted: #5b6478;
+    --faint: #aab2c4;
+
+    --accent-base: #0f8fa3;
+    --accent-symbol: #a6721f;
+    --accent-uppercase: #7c4fc9;
+    --accent-numbers: #1f9c5a;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, "Segoe UI", "SF Pro Text", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.45;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+.page {
+  max-width: 68rem;
+  margin: 0 auto;
+}
+
+.masthead {
+  margin-bottom: 2.5rem;
+}
+
+.masthead .eyebrow {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.masthead h1 {
+  font-family: "Courier New", Courier, monospace;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 700;
+  margin: 0.3rem 0 0.6rem;
+  text-wrap: balance;
+  letter-spacing: -0.01em;
+}
+
+.masthead p {
+  color: var(--muted);
+  max-width: 42rem;
+  margin: 0;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.2rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.legend b { color: var(--fg); }
+
+.layers {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+@media (max-width: 52rem) {
+  .layers { grid-template-columns: 1fr; }
+}
+
+.layer-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.25rem 1.25rem 1.5rem;
+  border-top: 3px solid var(--card-accent);
+}
+
+.layer-card.accent-base { --card-accent: var(--accent-base); }
+.layer-card.accent-symbol { --card-accent: var(--accent-symbol); }
+.layer-card.accent-uppercase { --card-accent: var(--accent-uppercase); }
+.layer-card.accent-numbers { --card-accent: var(--accent-numbers); }
+
+.layer-head { margin-bottom: 1rem; }
+
+.layer-head h2 {
+  font-size: 1.05rem;
+  margin: 0;
+  color: var(--card-accent);
+  letter-spacing: 0.01em;
+}
+
+.layer-head p {
+  margin: 0.15rem 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.compass {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.dir-cell {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.5rem;
+  min-height: 6.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.dir-cell-center {
+  background: color-mix(in srgb, var(--card-accent) 10%, var(--surface-2));
+}
+
+.dir-cell-unused {
+  opacity: 0.35;
+  justify-content: center;
+  min-height: 6.4rem;
+}
+
+.dir-label {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.diamond {
+  width: 5.2rem;
+  height: 5.2rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  grid-template-areas:
+    ".  y  ."
+    "x  .  b"
+    ".  a  .";
+  gap: 2px;
+}
+
+.keycap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  position: relative;
+}
+
+.keycap-glyph {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.keycap-control .keycap-glyph {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.keycap-btn {
+  position: absolute;
+  bottom: 1px;
+  right: 3px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.55rem;
+  color: var(--faint);
+}
+
+.keycap-empty {
+  background: transparent;
+  border: 1px dashed var(--border);
+  opacity: 0.4;
+}
+
+.controls {
+  margin-top: 2.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+@media (max-width: 40rem) {
+  .controls { grid-template-columns: 1fr; }
+}
+
+.controls-group {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.25rem 1.4rem;
+}
+
+.controls-group h3 {
+  margin: 0 0 0.8rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+.ctrl-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.4rem 0;
+  border-top: 1px solid var(--border);
+  font-size: 0.88rem;
+}
+
+.ctrl-row:first-of-type { border-top: none; }
+
+.ctrl-label {
+  flex: 1;
+  color: var(--fg);
+}
+
+.ctrl-value {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.8rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.1rem 0.4rem;
+}
+
+.ctrl-note {
+  color: var(--muted);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+footer {
+  margin-top: 2.5rem;
+  color: var(--faint);
+  font-size: 0.78rem;
+  text-align: center;
+}
+</style>
+
+<div class="page">
+  <div class="masthead">
+    <div class="eyebrow">controller-typing &middot; reference</div>
+    <h1>Cheatsheet</h1>
+    <p>Left stick (or right stick, mirroring the same diamond) picks a direction; a face button picks
+      which of its up-to-4 entries fires. Hold the layer buttons to switch what's mapped.</p>
+    <div class="legend">
+      <span><b>Y</b> top &middot; <b>B</b> right &middot; <b>A</b> bottom &middot; <b>X</b> left</span>
+      <span>Dashed keycap = unused slot</span>
+    </div>
+  </div>
+
+  <div class="layers">
+    
+    <section class="layer-card accent-base">
+      <header class="layer-head">
+        <h2>Base</h2>
+        <p>No modifier held</p>
+      </header>
+      <div class="compass"><div class="dir-cell"><span class="dir-label">NW</span><div class="diamond"><div class="keycap" style="grid-area:y"><span class="keycap-glyph">u</span><span class="keycap-btn">Y</span></div><div class="keycap" style="grid-area:b"><span class="keycap-glyph">v</span><span class="keycap-btn">B</span></div><div class="keycap" style="grid-area:a"><span class="keycap-glyph">y</span><span class="keycap-btn">A</span></div><div class="keycap" style="grid-area:x"><span class="keycap-glyph">b</span><span class="keycap-btn">X</span></div></div></div><div class="dir-cell"><span class="dir-label">N</span><div class="diamond"><div class="keycap" style="grid-area:y"><span class="keycap-glyph">l</span><span class="keycap-btn">Y</span></div><div class="keycap" style="grid-area:b"><span class="keycap-glyph">p</span><span class="keycap-btn">B</span></div><div class="keycap" style="grid-area:a"><span class="keycap-glyph">a</span><span class="keycap-btn">A</span></div><div class="keycap" style="grid-area:x"><span class="keycap-glyph">m</span><span class="keycap-btn">X</span></div></div></div><div class="dir-cell"><span class="dir-label">NE</span><div class="diamond"><div class="keycap" style="grid-area:y"><span class="keycap-glyph">e</span><span class="keycap-btn">Y</span></div><div class="keycap" style="grid-area:b"><span class="keycap-glyph">t</span><span class="keycap-btn">B</span></div><div class="keycap" style="grid-area:a"><span class="keycap-glyph">r</span><span class="keycap-btn">A</span></div><div class="keycap" style="grid-area:x"><span class="keycap-glyph">s</span><span class="keycap-btn">X</span></div></div></div><div class="dir-cell"><span class="dir-label">W</span><div class="diamond"><div class="keycap" style="grid-area:y"><span class="keycap-glyph">:</span><span class="keycap-btn">Y</span></div><div class="keycap" style="grid-area:b"><span class="keycap-glyph">x</span><span class="keycap-btn">B</span></div><div class="keycap" style="grid-area:a"><span class="keycap-glyph">.</span><span class="keycap-btn">A</span></div><div class="keycap" style="grid-area:x"><span class="keycap-glyph">&quot;</span><span class="keycap-btn">X</span></div></div></div><div class="dir-cell dir-cell-center"><span class="dir-label">CENTER</span><div class="diamond"><div class="keycap keycap-control" style="grid-area:y"><span class="keycap-glyph">Spc</span><span class="keycap-btn">Y</span></div><div class="keycap keycap-control" style="grid-area:b"><span class="keycap-glyph">Bks</span><span class="keycap-btn">B</span></div><div class="keycap keycap-control" style="grid-area:a"><span class="keycap-glyph">Ent</span><span class="keycap-btn">A</span></div><div class="keycap keycap-control" style="grid-area:x"><span class="keycap-glyph">Tab</span><span class="keycap-btn">X</span></div></div></div><div class="dir-cell"><span class="dir-label">E</span><div class="diamond"><div class="keycap" style="grid-area:y"><span class="keycap-glyph">d</span><span class="keycap-btn">Y</span></div><div class="keycap" style="grid-area:b"><span class="keycap-glyph">i</span><span class="keycap-btn">B</span></div><div class="keycap" style="grid-area:a"><span class="keycap-glyph">o</span><span class="keycap-btn">A</span></div><div class="keycap" style="grid-area:x"><span class="keycap-glyph">n</span><span class="keycap-btn">X</span></div></div></div><div class="dir-cell"><span class="dir-label">SW</span><div class="diamond"><div class="keycap" style="grid-area:y"><span class="keycap-glyph">z</span><span class="keycap-btn">Y</span></div><div class="keycap" style="grid-area:b"><span class="keycap-glyph">j</span><span class="keycap-btn">B</span></div><div class="keycap" style="grid-area:a"><span class="keycap-glyph">)</span><span class="keycap-btn">A</span></div><div class="keycap" style="grid-area:x"><span class="keycap-glyph">q</span><span class="keycap-btn">X</span></div></div></div><div class="dir-cell"><span class="dir-label">S</span><div class="diamond"><div class="keycap" style="grid-area:y"><span class="keycap-glyph">(</span><span class="keycap-btn">Y</span></div><div class="keycap" style="grid-area:b"><span class="keycap-glyph">w</span><span class="keycap-btn">B</span></div><div class="keycap" style="grid-area:a"><span class="keycap-glyph">k</span><span class="keycap-btn">A</span></div><div class="keycap" style="grid-area:x"><span class="keycap-glyph">-</span><span class="keycap-btn">X</span></div></div></div><div class="dir-cell"><span class="dir-label">SE</span><div class="diamond"><div class="keycap" style="grid-area:y"><span class="keycap-glyph">f</span><span class="keycap-btn">Y</span></div><div class="keycap" style="grid-area:b"><span class="keycap-glyph">c</span><span class="keycap-btn">B</span></div><div class="keycap" style="grid-area:a"><span class="keycap-glyph">h</span><span class="keycap-btn">A</span></div><div class="keycap" style="grid-area:x"><span class="keycap-glyph">g</span><span class="keycap-btn">X</span></div></div></div></div>
+    </section>
+    <section class="layer-card accent-symbol">
+      <header class="layer-head">
+        <h2>Symbol</h2>
+        <p>Hold Symbol Layer button</p>
+      </header>
+      <div class="compass"><div class="dir-cell"><span class="dir-label">NW</span><div class="diamond"><div class="keycap keycap-empty" style="grid-area:y"></div><div class="keycap" style="grid-area:b"><span class="keycap-glyph">`</span><span class="keycap-btn">B</span></div><div class="keycap" style="grid-area:a"><span class="keycap-glyph">&#x27;</span><span class="keycap-btn">A</span></div><div class="keycap keycap-empty" style="grid-area:x"></div></div></div><div class="dir-cell"><span class="dir-label">N</span><div class="diamond"><div class="keycap keycap-empty" style="grid-area:y"></div><div class="keycap" style="grid-area:b"><span class="keycap-glyph">;</span><span class="keycap-btn">B</span></div><div class="keycap" style="grid-area:a"><span class="keycap-glyph">,</span><span class="keycap-btn">A</span></div><div class="keycap" style="grid-area:x"><span class="keycap-glyph">?</span><span class="keycap-btn">X</span></div></div></div><div class="dir-cell"><span class="dir-label">NE</span><div class="diamond"><div class="keycap" style="grid-area:y"><span class="keycap-glyph">[</span><span class="keycap-btn">Y</span></div><div class="keycap" style="grid-area:b"><span class="keycap-glyph">}</span><span class="keycap-btn">B</span></div><div class="keycap" style="grid-area:a"><span class="keycap-glyph">{</span><span class="keycap-btn">A</span></div><div class="keycap" style="grid-area:x"><span class="keycap-glyph">]</span><span class="keycap-btn">X</span></div></div></div><div class="dir-cell"><span class="dir-label">W</span><div class="diamond"><div class="keycap keycap-empty" style="grid-area:y"></div><div class="keycap" style="grid-area:b"><span class="keycap-glyph">$</span><span class="keycap-btn">B</span></div><div class="keycap" style="grid-area:a"><span class="keycap-glyph">#</span><span class="keycap-btn">A</span></div><div class="keycap" style="grid-area:x"><span class="keycap-glyph">@</span><span class="keycap-btn">X</span></div></div></div><div class="dir-cell dir-cell-center"><span class="dir-label">CENTER</span><div class="diamond"><div class="keycap keycap-control" style="grid-area:y"><span class="keycap-glyph">Spc</span><span class="keycap-btn">Y</span></div><div class="keycap keycap-control" style="grid-area:b"><span class="keycap-glyph">C+Bk</span><span class="keycap-btn">B</span></div><div class="keycap keycap-control" style="grid-area:a"><span class="keycap-glyph">Ent</span><span class="keycap-btn">A</span></div><div class="keycap keycap-control" style="grid-area:x"><span class="keycap-glyph">Tab</span><span class="keycap-btn">X</span></div></div></div><div class="dir-cell"><span class="dir-label">E</span><div class="diamond"><div class="keycap" style="grid-area:y"><span class="keycap-glyph">!</span><span class="keycap-btn">Y</span></div><div class="keycap" style="grid-area:b"><span class="keycap-glyph">&gt;</span><span class="keycap-btn">B</span></div><div class="keycap" style="grid-area:a"><span class="keycap-glyph">=</span><span class="keycap-btn">A</span></div><div class="keycap" style="grid-area:x"><span class="keycap-glyph">&lt;</span><span class="keycap-btn">X</span></div></div></div><div class="dir-cell"><span class="dir-label">SW</span><div class="diamond"><div class="keycap" style="grid-area:y"><span class="keycap-glyph">^</span><span class="keycap-btn">Y</span></div><div class="keycap" style="grid-area:b"><span class="keycap-glyph">&amp;</span><span class="keycap-btn">B</span></div><div class="keycap" style="grid-area:a"><span class="keycap-glyph">|</span><span class="keycap-btn">A</span></div><div class="keycap" style="grid-area:x"><span class="keycap-glyph">~</span><span class="keycap-btn">X</span></div></div></div><div class="dir-cell"><span class="dir-label">S</span><div class="diamond"><div class="keycap keycap-empty" style="grid-area:y"></div><div class="keycap" style="grid-area:b"><span class="keycap-glyph">\</span><span class="keycap-btn">B</span></div><div class="keycap" style="grid-area:a"><span class="keycap-glyph">_</span><span class="keycap-btn">A</span></div><div class="keycap keycap-empty" style="grid-area:x"></div></div></div><div class="dir-cell"><span class="dir-label">SE</span><div class="diamond"><div class="keycap" style="grid-area:y"><span class="keycap-glyph">+</span><span class="keycap-btn">Y</span></div><div class="keycap" style="grid-area:b"><span class="keycap-glyph">%</span><span class="keycap-btn">B</span></div><div class="keycap" style="grid-area:a"><span class="keycap-glyph">/</span><span class="keycap-btn">A</span></div><div class="keycap" style="grid-area:x"><span class="keycap-glyph">*</span><span class="keycap-btn">X</span></div></div></div></div>
+    </section>
+    <section class="layer-card accent-uppercase">
+      <header class="layer-head">
+        <h2>Uppercase</h2>
+        <p>Hold Uppercase Layer button</p>
+      </header>
+      <div class="compass"><div class="dir-cell"><span class="dir-label">NW</span><div class="diamond"><div class="keycap" style="grid-area:y"><span class="keycap-glyph">U</span><span class="keycap-btn">Y</span></div><div class="keycap" style="grid-area:b"><span class="keycap-glyph">V</span><span class="keycap-btn">B</span></div><div class="keycap" style="grid-area:a"><span class="keycap-glyph">Y</span><span class="keycap-btn">A</span></div><div class="keycap" style="grid-area:x"><span class="keycap-glyph">B</span><span class="keycap-btn">X</span></div></div></div><div class="dir-cell"><span class="dir-label">N</span><div class="diamond"><div class="keycap" style="grid-area:y"><span class="keycap-glyph">L</span><span class="keycap-btn">Y</span></div><div class="keycap" style="grid-area:b"><span class="keycap-glyph">P</span><span class="keycap-btn">B</span></div><div class="keycap" style="grid-area:a"><span class="keycap-glyph">A</span><span class="keycap-btn">A</span></div><div class="keycap" style="grid-area:x"><span class="keycap-glyph">M</span><span class="keycap-btn">X</span></div></div></div><div class="dir-cell"><span class="dir-label">NE</span><div class="diamond"><div class="keycap" style="grid-area:y"><span class="keycap-glyph">E</span><span class="keycap-btn">Y</span></div><div class="keycap" style="grid-area:b"><span class="keycap-glyph">T</span><span class="keycap-btn">B</span></div><div class="keycap" style="grid-area:a"><span class="keycap-glyph">R</span><span class="keycap-btn">A</span></div><div class="keycap" style="grid-area:x"><span class="keycap-glyph">S</span><span class="keycap-btn">X</span></div></div></div><div class="dir-cell"><span class="dir-label">W</span><div class="diamond"><div class="keycap" style="grid-area:y"><span class="keycap-glyph">:</span><span class="keycap-btn">Y</span></div><div class="keycap" style="grid-area:b"><span class="keycap-glyph">X</span><span class="keycap-btn">B</span></div><div class="keycap" style="grid-area:a"><span class="keycap-glyph">.</span><span class="keycap-btn">A</span></div><div class="keycap" style="grid-area:x"><span class="keycap-glyph">&quot;</span><span class="keycap-btn">X</span></div></div></div><div class="dir-cell dir-cell-center"><span class="dir-label">CENTER</span><div class="diamond"><div class="keycap keycap-control" style="grid-area:y"><span class="keycap-glyph">Spc</span><span class="keycap-btn">Y</span></div><div class="keycap keycap-control" style="grid-area:b"><span class="keycap-glyph">Bks</span><span class="keycap-btn">B</span></div><div class="keycap keycap-control" style="grid-area:a"><span class="keycap-glyph">S+En</span><span class="keycap-btn">A</span></div><div class="keycap keycap-control" style="grid-area:x"><span class="keycap-glyph">Tab</span><span class="keycap-btn">X</span></div></div></div><div class="dir-cell"><span class="dir-label">E</span><div class="diamond"><div class="keycap" style="grid-area:y"><span class="keycap-glyph">D</span><span class="keycap-btn">Y</span></div><div class="keycap" style="grid-area:b"><span class="keycap-glyph">I</span><span class="keycap-btn">B</span></div><div class="keycap" style="grid-area:a"><span class="keycap-glyph">O</span><span class="keycap-btn">A</span></div><div class="keycap" style="grid-area:x"><span class="keycap-glyph">N</span><span class="keycap-btn">X</span></div></div></div><div class="dir-cell"><span class="dir-label">SW</span><div class="diamond"><div class="keycap" style="grid-area:y"><span class="keycap-glyph">Z</span><span class="keycap-btn">Y</span></div><div class="keycap" style="grid-area:b"><span class="keycap-glyph">J</span><span class="keycap-btn">B</span></div><div class="keycap" style="grid-area:a"><span class="keycap-glyph">)</span><span class="keycap-btn">A</span></div><div class="keycap" style="grid-area:x"><span class="keycap-glyph">Q</span><span class="keycap-btn">X</span></div></div></div><div class="dir-cell"><span class="dir-label">S</span><div class="diamond"><div class="keycap" style="grid-area:y"><span class="keycap-glyph">(</span><span class="keycap-btn">Y</span></div><div class="keycap" style="grid-area:b"><span class="keycap-glyph">W</span><span class="keycap-btn">B</span></div><div class="keycap" style="grid-area:a"><span class="keycap-glyph">K</span><span class="keycap-btn">A</span></div><div class="keycap" style="grid-area:x"><span class="keycap-glyph">-</span><span class="keycap-btn">X</span></div></div></div><div class="dir-cell"><span class="dir-label">SE</span><div class="diamond"><div class="keycap" style="grid-area:y"><span class="keycap-glyph">F</span><span class="keycap-btn">Y</span></div><div class="keycap" style="grid-area:b"><span class="keycap-glyph">C</span><span class="keycap-btn">B</span></div><div class="keycap" style="grid-area:a"><span class="keycap-glyph">H</span><span class="keycap-btn">A</span></div><div class="keycap" style="grid-area:x"><span class="keycap-glyph">G</span><span class="keycap-btn">X</span></div></div></div></div>
+    </section>
+    <section class="layer-card accent-numbers">
+      <header class="layer-head">
+        <h2>Numbers</h2>
+        <p>Hold both layer buttons together</p>
+      </header>
+      <div class="compass"><div class="dir-cell dir-cell-unused"><span class="dir-label">NW</span></div><div class="dir-cell"><span class="dir-label">N</span><div class="diamond"><div class="keycap" style="grid-area:y"><span class="keycap-glyph">4</span><span class="keycap-btn">Y</span></div><div class="keycap" style="grid-area:b"><span class="keycap-glyph">5</span><span class="keycap-btn">B</span></div><div class="keycap" style="grid-area:a"><span class="keycap-glyph">6</span><span class="keycap-btn">A</span></div><div class="keycap" style="grid-area:x"><span class="keycap-glyph">7</span><span class="keycap-btn">X</span></div></div></div><div class="dir-cell"><span class="dir-label">NE</span><div class="diamond"><div class="keycap" style="grid-area:y"><span class="keycap-glyph">0</span><span class="keycap-btn">Y</span></div><div class="keycap" style="grid-area:b"><span class="keycap-glyph">1</span><span class="keycap-btn">B</span></div><div class="keycap" style="grid-area:a"><span class="keycap-glyph">2</span><span class="keycap-btn">A</span></div><div class="keycap" style="grid-area:x"><span class="keycap-glyph">3</span><span class="keycap-btn">X</span></div></div></div><div class="dir-cell dir-cell-unused"><span class="dir-label">W</span></div><div class="dir-cell dir-cell-center dir-cell-unused"><span class="dir-label">CENTER</span></div><div class="dir-cell"><span class="dir-label">E</span><div class="diamond"><div class="keycap" style="grid-area:y"><span class="keycap-glyph">8</span><span class="keycap-btn">Y</span></div><div class="keycap" style="grid-area:b"><span class="keycap-glyph">9</span><span class="keycap-btn">B</span></div><div class="keycap keycap-empty" style="grid-area:a"></div><div class="keycap keycap-empty" style="grid-area:x"></div></div></div><div class="dir-cell dir-cell-unused"><span class="dir-label">SW</span></div><div class="dir-cell dir-cell-unused"><span class="dir-label">S</span></div><div class="dir-cell dir-cell-unused"><span class="dir-label">SE</span></div></div>
+    </section>
+  </div>
+
+  
+    <section class="controls">
+      <div class="controls-group">
+        <h3>Layers &amp; Modifiers</h3>
+        <div class="ctrl-row"><span class="ctrl-label">Symbol Layer</span><span class="ctrl-value">LeftTrigger2</span><span class="ctrl-note">hold</span></div><div class="ctrl-row"><span class="ctrl-label">Uppercase Layer</span><span class="ctrl-value">RightTrigger2</span><span class="ctrl-note">hold</span></div><div class="ctrl-row"><span class="ctrl-label">Numbers</span><span class="ctrl-value">both above</span><span class="ctrl-note">hold together</span></div><div class="ctrl-row"><span class="ctrl-label">Meta</span><span class="ctrl-value">DPadUp</span><span class="ctrl-note">hold</span></div><div class="ctrl-row"><span class="ctrl-label">Alt</span><span class="ctrl-value">DPadDown</span><span class="ctrl-note">hold</span></div>
+      </div>
+      <div class="controls-group">
+        <h3>Mouse Mode</h3>
+        <div class="ctrl-row"><span class="ctrl-label">Toggle Mouse Mode</span><span class="ctrl-value">LeftThumb</span><span class="ctrl-note">press</span></div><div class="ctrl-row"><span class="ctrl-label">Cursor</span><span class="ctrl-value">Right Stick</span></div><div class="ctrl-row"><span class="ctrl-label">Scroll</span><span class="ctrl-value">Left Stick</span></div><div class="ctrl-row"><span class="ctrl-label">Left Click</span><span class="ctrl-value">LeftTrigger2</span></div><div class="ctrl-row"><span class="ctrl-label">Right Click</span><span class="ctrl-value">RightTrigger2</span></div><div class="ctrl-row"><span class="ctrl-label">Copy (Ctrl+C)</span><span class="ctrl-value">Start</span></div><div class="ctrl-row"><span class="ctrl-label">Paste (Ctrl+V)</span><span class="ctrl-value">Select</span></div>
+      </div>
+    </section>
+
+  <footer>Generated by cheatsheet.py from layout/*.json and bindings.example.json</footer>
+</div>

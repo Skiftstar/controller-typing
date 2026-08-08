@@ -1,0 +1,200 @@
+{
+  "N": [
+    {
+      "button": "A",
+      "char": ",",
+      "frequency": 2499,
+      "group": "punctuation"
+    },
+    {
+      "button": "B",
+      "char": ";",
+      "frequency": 2035,
+      "group": "punctuation"
+    },
+    {
+      "button": "X",
+      "char": "?",
+      "frequency": 121,
+      "group": "punctuation"
+    }
+  ],
+  "NE": [
+    {
+      "button": "A",
+      "char": "{",
+      "frequency": 2080,
+      "group": "brackets"
+    },
+    {
+      "button": "B",
+      "char": "}",
+      "frequency": 2080,
+      "group": "brackets"
+    },
+    {
+      "button": "X",
+      "char": "]",
+      "frequency": 455,
+      "group": "brackets"
+    },
+    {
+      "button": "Y",
+      "char": "[",
+      "frequency": 450,
+      "group": "brackets"
+    }
+  ],
+  "E": [
+    {
+      "button": "A",
+      "char": "=",
+      "frequency": 2282,
+      "group": "comparison"
+    },
+    {
+      "button": "B",
+      "char": ">",
+      "frequency": 1003,
+      "group": "comparison"
+    },
+    {
+      "button": "X",
+      "char": "<",
+      "frequency": 537,
+      "group": "comparison"
+    },
+    {
+      "button": "Y",
+      "char": "!",
+      "frequency": 280,
+      "group": "comparison"
+    }
+  ],
+  "SE": [
+    {
+      "button": "A",
+      "char": "/",
+      "frequency": 1751,
+      "group": "arithmetic"
+    },
+    {
+      "button": "B",
+      "char": "%",
+      "frequency": 193,
+      "group": "arithmetic"
+    },
+    {
+      "button": "X",
+      "char": "*",
+      "frequency": 179,
+      "group": "arithmetic"
+    },
+    {
+      "button": "Y",
+      "char": "+",
+      "frequency": 119,
+      "group": "arithmetic"
+    }
+  ],
+  "S": [
+    {
+      "button": "A",
+      "char": "_",
+      "frequency": 324,
+      "group": "misc"
+    },
+    {
+      "button": "B",
+      "char": "\\",
+      "frequency": 238,
+      "group": "misc"
+    }
+  ],
+  "SW": [
+    {
+      "button": "A",
+      "char": "|",
+      "frequency": 198,
+      "group": "logical_bitwise"
+    },
+    {
+      "button": "B",
+      "char": "&",
+      "frequency": 94,
+      "group": "logical_bitwise"
+    },
+    {
+      "button": "X",
+      "char": "~",
+      "frequency": 28,
+      "group": "logical_bitwise"
+    },
+    {
+      "button": "Y",
+      "char": "^",
+      "frequency": 3,
+      "group": "logical_bitwise"
+    }
+  ],
+  "W": [
+    {
+      "button": "A",
+      "char": "#",
+      "frequency": 365,
+      "group": "special"
+    },
+    {
+      "button": "B",
+      "char": "$",
+      "frequency": 195,
+      "group": "special"
+    },
+    {
+      "button": "X",
+      "char": "@",
+      "frequency": 189,
+      "group": "special"
+    }
+  ],
+  "NW": [
+    {
+      "button": "A",
+      "char": "'",
+      "frequency": 589,
+      "group": "quotes"
+    },
+    {
+      "button": "B",
+      "char": "`",
+      "frequency": 465,
+      "group": "quotes"
+    }
+  ],
+  "C": [
+    {
+      "button": "Y",
+      "char": "Space",
+      "frequency": null,
+      "group": "center"
+    },
+    {
+      "button": "B",
+      "char": "Ctrl+Backspace",
+      "frequency": null,
+      "group": "center"
+    },
+    {
+      "button": "A",
+      "char": "Enter",
+      "frequency": null,
+      "group": "center"
+    },
+    {
+      "button": "X",
+      "char": "Tab",
+      "frequency": null,
+      "group": "center"
+    }
+  ]
+}

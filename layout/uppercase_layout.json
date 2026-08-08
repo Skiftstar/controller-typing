@@ -1,0 +1,272 @@
+{
+  "N": [
+    {
+      "button": "A",
+      "char": "A",
+      "frequency": 19190,
+      "kind": "letter",
+      "category": null
+    },
+    {
+      "button": "Y",
+      "char": "L",
+      "frequency": 12112,
+      "kind": "letter",
+      "category": null
+    },
+    {
+      "button": "B",
+      "char": "P",
+      "frequency": 8486,
+      "kind": "letter",
+      "category": null
+    },
+    {
+      "button": "X",
+      "char": "M",
+      "frequency": 7946,
+      "kind": "letter",
+      "category": null
+    }
+  ],
+  "NE": [
+    {
+      "button": "Y",
+      "char": "E",
+      "frequency": 27474,
+      "kind": "letter",
+      "category": null
+    },
+    {
+      "button": "B",
+      "char": "T",
+      "frequency": 19790,
+      "kind": "letter",
+      "category": null
+    },
+    {
+      "button": "X",
+      "char": "S",
+      "frequency": 18179,
+      "kind": "letter",
+      "category": null
+    },
+    {
+      "button": "A",
+      "char": "R",
+      "frequency": 16686,
+      "kind": "letter",
+      "category": null
+    }
+  ],
+  "E": [
+    {
+      "button": "A",
+      "char": "O",
+      "frequency": 18326,
+      "kind": "letter",
+      "category": null
+    },
+    {
+      "button": "B",
+      "char": "I",
+      "frequency": 17269,
+      "kind": "letter",
+      "category": null
+    },
+    {
+      "button": "X",
+      "char": "N",
+      "frequency": 16091,
+      "kind": "letter",
+      "category": null
+    },
+    {
+      "button": "Y",
+      "char": "D",
+      "frequency": 9685,
+      "kind": "letter",
+      "category": null
+    }
+  ],
+  "SE": [
+    {
+      "button": "B",
+      "char": "C",
+      "frequency": 10370,
+      "kind": "letter",
+      "category": null
+    },
+    {
+      "button": "A",
+      "char": "H",
+      "frequency": 6051,
+      "kind": "letter",
+      "category": null
+    },
+    {
+      "button": "X",
+      "char": "G",
+      "frequency": 5911,
+      "kind": "letter",
+      "category": null
+    },
+    {
+      "button": "Y",
+      "char": "F",
+      "frequency": 4942,
+      "kind": "letter",
+      "category": null
+    }
+  ],
+  "S": [
+    {
+      "button": "B",
+      "char": "W",
+      "frequency": 3800,
+      "kind": "letter",
+      "category": null
+    },
+    {
+      "button": "A",
+      "char": "K",
+      "frequency": 3190,
+      "kind": "letter",
+      "category": null
+    },
+    {
+      "button": "Y",
+      "char": "(",
+      "frequency": 2775,
+      "kind": "symbol",
+      "category": "brackets"
+    },
+    {
+      "button": "X",
+      "char": "-",
+      "frequency": 2755,
+      "kind": "symbol",
+      "category": "arithmetic"
+    }
+  ],
+  "SW": [
+    {
+      "button": "A",
+      "char": ")",
+      "frequency": 2775,
+      "kind": "symbol",
+      "category": "brackets"
+    },
+    {
+      "button": "B",
+      "char": "J",
+      "frequency": 997,
+      "kind": "letter",
+      "category": null
+    },
+    {
+      "button": "Y",
+      "char": "Z",
+      "frequency": 799,
+      "kind": "letter",
+      "category": null
+    },
+    {
+      "button": "X",
+      "char": "Q",
+      "frequency": 241,
+      "kind": "letter",
+      "category": null
+    }
+  ],
+  "W": [
+    {
+      "button": "X",
+      "char": "\"",
+      "frequency": 4025,
+      "kind": "symbol",
+      "category": "quotes"
+    },
+    {
+      "button": "A",
+      "char": ".",
+      "frequency": 3510,
+      "kind": "symbol",
+      "category": "punctuation"
+    },
+    {
+      "button": "Y",
+      "char": ":",
+      "frequency": 2632,
+      "kind": "symbol",
+      "category": "punctuation"
+    },
+    {
+      "button": "B",
+      "char": "X",
+      "frequency": 2056,
+      "kind": "letter",
+      "category": null
+    }
+  ],
+  "NW": [
+    {
+      "button": "Y",
+      "char": "U",
+      "frequency": 7676,
+      "kind": "letter",
+      "category": null
+    },
+    {
+      "button": "X",
+      "char": "B",
+      "frequency": 4723,
+      "kind": "letter",
+      "category": null
+    },
+    {
+      "button": "A",
+      "char": "Y",
+      "frequency": 4422,
+      "kind": "letter",
+      "category": null
+    },
+    {
+      "button": "B",
+      "char": "V",
+      "frequency": 2904,
+      "kind": "letter",
+      "category": null
+    }
+  ],
+  "C": [
+    {
+      "button": "Y",
+      "char": "Space",
+      "frequency": null,
+      "kind": "control",
+      "category": null
+    },
+    {
+      "button": "B",
+      "char": "Backspace",
+      "frequency": null,
+      "kind": "control",
+      "category": null
+    },
+    {
+      "button": "A",
+      "char": "Shift+Enter",
+      "frequency": null,
+      "kind": "control",
+      "category": null
+    },
+    {
+      "button": "X",
+      "char": "Tab",
+      "frequency": null,
+      "kind": "control",
+      "category": null
+    }
+  ]
+}
