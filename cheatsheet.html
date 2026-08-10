@@ -229,8 +229,12 @@ body {
 .controls {
   margin-top: 2.5rem;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 1.25rem;
+}
+
+@media (max-width: 60rem) {
+  .controls { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 40rem) {
@@ -279,6 +283,12 @@ body {
   color: var(--muted);
   font-size: 0.75rem;
   white-space: nowrap;
+}
+
+.ctrl-empty {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 0;
 }
 
 footer {
@@ -337,7 +347,11 @@ footer {
     <section class="controls">
       <div class="controls-group">
         <h3>Layers &amp; Modifiers</h3>
-        <div class="ctrl-row"><span class="ctrl-label">Symbol Layer</span><span class="ctrl-value">LeftTrigger2</span><span class="ctrl-note">hold</span></div><div class="ctrl-row"><span class="ctrl-label">Uppercase Layer</span><span class="ctrl-value">RightTrigger2</span><span class="ctrl-note">hold</span></div><div class="ctrl-row"><span class="ctrl-label">Numbers</span><span class="ctrl-value">both above</span><span class="ctrl-note">hold together</span></div><div class="ctrl-row"><span class="ctrl-label">Meta</span><span class="ctrl-value">DPadUp</span><span class="ctrl-note">hold</span></div><div class="ctrl-row"><span class="ctrl-label">Alt</span><span class="ctrl-value">DPadDown</span><span class="ctrl-note">hold</span></div>
+        <div class="ctrl-row"><span class="ctrl-label">Symbol Layer</span><span class="ctrl-value">LeftTrigger2</span><span class="ctrl-note">hold</span></div><div class="ctrl-row"><span class="ctrl-label">Uppercase Layer</span><span class="ctrl-value">RightTrigger2</span><span class="ctrl-note">hold</span></div><div class="ctrl-row"><span class="ctrl-label">Numbers</span><span class="ctrl-value">both above</span><span class="ctrl-note">hold together</span></div><div class="ctrl-row"><span class="ctrl-label">Meta</span><span class="ctrl-value">DPadUp</span><span class="ctrl-note">hold</span></div><div class="ctrl-row"><span class="ctrl-label">Alt</span><span class="ctrl-value">DPadDown</span><span class="ctrl-note">hold</span></div><div class="ctrl-row"><span class="ctrl-label">Ctrl</span><span class="ctrl-value">DPadLeft</span><span class="ctrl-note">hold</span></div>
+      </div>
+      <div class="controls-group">
+        <h3>Direct Actions</h3>
+        <div class="ctrl-row"><span class="ctrl-label">Space</span><span class="ctrl-value">RightTrigger</span><span class="ctrl-note">press</span></div><div class="ctrl-row"><span class="ctrl-label">Backspace</span><span class="ctrl-value">LeftTrigger</span><span class="ctrl-note">press</span></div>
       </div>
       <div class="controls-group">
         <h3>Mouse Mode</h3>

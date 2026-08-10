@@ -139,6 +139,7 @@ def render_layer_card(layer_key, layer_data):
 
 def render_controls(bindings):
     btns = bindings["buttons"]
+    direct_actions = bindings.get("direct_actions", {})
 
     def row(label, value, note=""):
         note_html = f'<span class="ctrl-note">{esc(note)}</span>' if note else ""
@@ -153,6 +154,7 @@ def render_controls(bindings):
         + row("Numbers", "both above", "hold together")
         + row("Meta", btns["meta"], "hold")
         + row("Alt", btns["alt"], "hold")
+        + row("Ctrl", btns["ctrl"], "hold")
     )
 
     mouse_html = (
@@ -165,11 +167,23 @@ def render_controls(bindings):
         + row("Paste (Ctrl+V)", btns["mouse_paste"])
     )
 
+    # Buttons bound straight to a fixed action regardless of stick/layer
+    # (e.g. a dedicated Backspace button) — reflects whatever's actually in
+    # bindings.json rather than hardcoding the two current defaults, so this
+    # stays accurate if more get added later.
+    direct_html = "".join(
+        row(action, button, "press") for button, action in direct_actions.items()
+    ) or '<p class="ctrl-empty">None configured</p>'
+
     return f"""
     <section class="controls">
       <div class="controls-group">
         <h3>Layers &amp; Modifiers</h3>
         {layers_html}
+      </div>
+      <div class="controls-group">
+        <h3>Direct Actions</h3>
+        {direct_html}
       </div>
       <div class="controls-group">
         <h3>Mouse Mode</h3>
@@ -413,8 +427,12 @@ body {{
 .controls {{
   margin-top: 2.5rem;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 1.25rem;
+}}
+
+@media (max-width: 60rem) {{
+  .controls {{ grid-template-columns: repeat(2, 1fr); }}
 }}
 
 @media (max-width: 40rem) {{
@@ -463,6 +481,12 @@ body {{
   color: var(--muted);
   font-size: 0.75rem;
   white-space: nowrap;
+}}
+
+.ctrl-empty {{
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 0;
 }}
 
 footer {{

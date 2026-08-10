@@ -83,9 +83,8 @@ redo the corpus analysis.
 
 ## Status
 
-Built and verified end-to-end against a PS5 DualSense (USB-C) on Linux/
-Hyprland, including axis-sign and face-button conventions confirmed at the
-raw evdev level — see `runtime/README.md`'s calibration section for what
-that means for a different pad. The Windows backend is written against the
-real `windows` crate API but hasn't been exercised on an actual Windows
-machine.
+Built and verified end-to-end against a PS5 DualSense on both Linux/
+Hyprland (`/dev/uinput`) and Windows (`SendInput`), including axis-sign and
+face-button conventions confirmed at the raw evdev level on Linux — see
+`runtime/README.md`'s calibration section for what that means for a
+different pad.
